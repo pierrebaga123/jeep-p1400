@@ -34,6 +34,18 @@ Nesse Jeep, o P1400 acusa [calibração que não é a de fábrica](https://www.j
 5. Falta de pressão de combustível em giro alto
 6. Mau contato nos conectores da central. A foto mostra manchas de ferrugem em volta
 
+## Olhar primeiro: temperatura da água e do óleo
+
+O dono acha que esta pode ser a causa real. **É hipótese: nada foi medido ainda.** Se a central enxergar água ou óleo quente demais, ela pode limitar o giro para proteger o motor, mesmo que o defeito seja só do sensor.
+
+**Teste com o motor frio**, depois de uma noite parado, com a ignição ligada e o motor desligado:
+
+- [ ] Anotar a temperatura da água, do óleo e do ar de admissão
+- [ ] As três devem estar próximas entre si e perto da temperatura do dia
+- [ ] Uma muito diferente das outras, ou perto de -40 °C, aponta para sensor, conector ou fio
+
+**Depois, no teste do corte**, anotar as duas temperaturas no momento em que o giro corta. Se a central não liberar a do óleo, pedir essa leitura na oficina.
+
 ## Plano
 
 - [ ] **1. Poupar o motor.** Não passar de 4.000 giros, fora o teste do passo 3. Vale até o fim.
@@ -67,4 +79,4 @@ A pressão no coletor pela leitura padrão [vai só até 255 kPa](https://www.wi
 
 ## Histórico
 
-- **29/12/2026:** caso aberto, central identificada pela etiqueta, AndrOBD instalado no celular do dono.
+- **29/12/2026:** caso aberto, central identificada pela etiqueta, AndrOBD instalado no celular do dono. O dono pediu atenção especial à temperatura da água e do óleo.
