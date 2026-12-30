@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeep cortando giro</title>
+<meta name="claude:search" content="Guia interativo em português para resolver um Jeep que corta o giro a 4.000 rpm com código P1400. A pessoa marca seis passos feitos, escolhe o que viu na hora do corte para saber a causa provável e copia uma mensagem para a oficina. Visual de conta-giros branco sobre fundo vermelho. Também: checklist de diagnóstico, guia de remap, mapa original.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#b81f17,#8a1610);--bg:light-dark(#ffffff,#151414);--soft:light-dark(#f0eeec,#211f1f);--ink:light-dark(#1a1717,#f3efed);--mute:light-dark(#5c5452,#b9b0ad);--line:light-dark(#d6d0cd,#3d3837);--hot:light-dark(#b81f17,#ff8d80);--yel:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,44px)}h3{font-size:25px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,52px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,52px)}
+.hero p{margin-top:16px;font-size:19px;line-height:1.45}
+.hero nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.hero nav a:first-child{background:#fff;color:#1a1717}
+.dial{display:block;width:100%;max-width:460px;margin:auto}
+.dial text{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-anchor:middle;fill:#1a1717}
+#nd{transform-origin:200px 200px;animation:cut 2.6s ease-in-out infinite}
+@keyframes cut{0%{transform:rotate(238deg)}45%,55%,65%,75%{transform:rotate(289.3deg)}50%,60%,70%{transform:rotate(283deg)}100%{transform:rotate(238deg)}}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.dial{max-width:300px}}
+</style>
+<header class="hero band"><div class="in">
+<div>
+<h1>Jeep cortando a 4.000 giros, com código P1400</h1>
+<p>A suspeita principal é um mapa modificado na central do motor. Grave os dados até o corte antes de regravar ou trocar qualquer peça.</p>
+<nav><a href="#passos">Ver o passo a passo</a><a href="#causa">Descobrir a causa</a></nav>
+</div>
+<svg class="dial" viewBox="0 0 400 400" role="img" aria-label="Conta-giros com o ponteiro parando em 4.000 rpm, onde o motor corta">
+<circle cx="206" cy="210" r="184" fill="#000" opacity=".2"/>
+<circle cx="200" cy="200" r="186" fill="#1a1717"/><circle cx="200" cy="200" r="174" fill="#fff"/>
+<g id="tk"></g>
+<text x="200" y="306" font-size="50">4.000</text><text x="200" y="332" font-size="22">corta aqui</text>
+<g id="nd" style="transform:rotate(289.3deg)"><path d="M168 193 L336 198.5 L336 201.5 L168 207Z" fill="#b81f17"/></g>
+<circle cx="200" cy="200" r="21" fill="#1a1717"/><circle cx="200" cy="200" r="8" fill="#8d8583"/>
+</svg>
+</div></header>
+
+<style>
+.facts{background:var(--soft)}.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 32px;margin:0}
+.facts dt{color:var(--mute);font-size:15px}.facts dd{margin:2px 0 0;font-weight:600;line-height:1.35}
+@media(max-width:760px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="facts band" style="padding-block:26px"><div class="in"><dl>
+<div><dt>Carro</dt><dd>4 cilindros a gasolina, 2018 ou 2019. Deve ser o Wrangler 2.0 turbo; confirme no documento.</dd></div>
+<div><dt>Sintoma</dt><dd>Corta acima de 4.000 rpm, andando</dd></div>
+<div><dt>Painel</dt><dd>Nenhuma luz acesa</dd></div>
+<div><dt>O que o P1400 diz</dt><dd>A calibração não é a de fábrica. Não prova que o corte venha dela.</dd></div>
+</dl></div></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+#pg{font-weight:600}.bar{height:10px;background:var(--line);border-radius:5px;margin:18px 0 8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+#lista{list-style:none;margin:0;padding:0}
+#lista li{border-bottom:1px solid var(--line)}
+#lista label{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:24px 0;cursor:pointer}
+#lista input{appearance:none;width:40px;height:40px;margin:0;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font:700 25px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink);cursor:pointer}
+#lista input::before{content:attr(data-n)}
+#lista input:checked{background:var(--red);border-color:var(--red);color:#fff}
+#lista input:checked::before{content:"";width:17px;height:9px;border:solid #fff;border-width:0 0 4px 4px;transform:translateY(-3px) rotate(-45deg)}
+#lista .c{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px 32px;padding-top:6px}
+#lista .c b{font-weight:600}
+#lista .c span+span{display:block;margin-top:8px}
+#lista li:has(:checked) h3{color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px Barlow,"Segoe UI",sans-serif;cursor:pointer}
+@media(max-width:760px){#lista .c{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="passos"><div class="in">
+<div class="top"><h2>Passo a passo</h2><span id="pg" aria-live="polite">0 de 6 feitos</span></div>
+<div class="bar"><i id="br"></i></div>
+<ol id="lista">
+<li><label for="p1"><input type="checkbox" id="p1" data-n="1"><div class="c"><h3>Poupe o motor</h3><div><span>Não passe de 4.000 giros até resolver, fora o teste curto do passo 3.</span><span><b>Pare o carro</b> se a luz da injeção piscar, a temperatura subir ou a luz do óleo acender.</span></div></div></label></li>
+<li><label for="p2"><input type="checkbox" id="p2" data-n="2"><div class="c"><h3>Procure a modificação</h3><div><span>Pergunte ao dono anterior ou a quem fez o remap se existe o arquivo original deste carro.</span><span>Veja se há um módulo de potência ligado aos sensores do motor. Se houver, retire e teste. <b>Se o corte sumir, era ele.</b></span></div></div></label></li>
+<li><label for="p3"><input type="checkbox" id="p3" data-n="3"><div class="c"><h3>Grave os dados até o corte</h3><div><span>Ligue um adaptador ELM327 na tomada OBD e abra o AndrOBD num celular Android.</span><span>Grave giro, pressão no coletor, borboleta, avanço de ignição e pressão de combustível. Só aparece o que a central liberar.</span><span><b>Trecho curto, lugar seguro, passageiro no celular.</b> Exporte em CSV.</span></div></div></label></li>
+<li><label for="p4"><input type="checkbox" id="p4" data-n="4"><div class="c"><h3>Ache o que muda primeiro</h3><div><span>Olhe os segundos antes do corte e escolha a opção igual na <a href="#causa">seção de causas</a>.</span><span>Não compre peça antes disso.</span></div></div></label></li>
+<li><label for="p5"><input type="checkbox" id="p5" data-n="5"><div class="c"><h3>Conserte o que os dados mostraram</h3><div><span><b>Se for o mapa:</b> a oficina confere a calibração (CVN), salva o que está gravado e regrava o arquivo de fábrica pelo chassi. A bateria precisa ficar ligada a uma fonte estabilizada.</span><span><b>Se for peça:</b> conserte primeiro, depois volte ao mapa original.</span></div></div></label></li>
+<li><label for="p6"><input type="checkbox" id="p6" data-n="6"><div class="c"><h3>Teste de novo e compare</h3><div><span>Repita a gravação do passo 3 no mesmo trecho.</span><span><b>Resolveu se passar liso dos 4.000 giros</b>, mesmo que o P1400 continue na memória.</span></div></div></label></li>
+</ol>
+<p style="margin-top:20px"><button class="btn" id="zera" type="button">Desmarcar tudo</button></p>
+</div></section>
+
+<style>
+.causa{background:var(--soft)}
+.dx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);margin-top:26px;align-items:stretch}
+.dx fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.dx legend{padding:0;margin-bottom:12px;font-weight:600}
+.dx fieldset label{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;background:var(--bg);border:2px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.3}
+.dx fieldset label:has(:checked){border-color:var(--red);font-weight:600}
+.dx input{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+#res{background:var(--red);color:#fff;border-radius:10px;padding:clamp(22px,3.4vw,36px);display:flex;flex-direction:column;gap:16px}
+#res h3{font-size:clamp(30px,4vw,40px)}#res b{display:block;font-weight:600;color:var(--yel)}
+@media(max-width:760px){.dx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="causa band" id="causa"><div class="in">
+<h2>O que você viu na hora do corte?</h2>
+<div class="dx">
+<fieldset id="ops"><legend>Escolha o primeiro sinal que mudou</legend></fieldset>
+<div id="res" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,48px);margin-top:28px}
+.ind>div{border-top:4px solid var(--ink);padding-top:16px}.ind p{margin-top:10px}
+@media(max-width:820px){.ind{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="quem"><div class="in">
+<h2>Quem procurar e o que usar</h2>
+<div class="ind">
+<div><h3>Oficina com wiTECH 2.0</h3>
+<p><b>Melhor opção para voltar ao original.</b> O sistema oficial baixa o arquivo de fábrica pelo chassi. Serve concessionária ou oficina independente equipada.</p>
+<p>Exemplo: a <a href="https://www.doctorgroup.com.br/oficina-jeep-vila-maria-sp">Doctor Group</a>, em São Paulo, anuncia atender Wrangler com wiTECH 2.0. É o que o site deles informa; confirme se fazem este serviço.</p></div>
+<div><h3>Especialista em remap</h3>
+<p><b>Use se a oficina recusar por causa do P1400</b>, ou se quem fez o remap tiver o arquivo original.</p>
+<p>Pergunte se a ferramenta atende a central deste carro. O <a href="https://bflash.eu/news/bflash-update-v2402a">bFlash</a> lista o Wrangler 2.0T, e o <a href="https://magicmotorsport.us/flex-obd-solution-for-continental-gpecx/">Flex</a> lista a central GPEC4.</p></div>
+<div><h3>Para ler em casa</h3>
+<p><b><a href="https://github.com/fr3ts0n/AndrOBD">AndrOBD</a> com adaptador ELM327.</b> O aplicativo é gratuito e aberto, para Android. Evite os adaptadores mais baratos, que costumam perder dados.</p>
+<p>O <a href="https://github.com/meatpiHQ/wican-fw">WiCAN</a> é um adaptador pronto com ESP32 e programa aberto. Os dois servem para ler, não para gravar o mapa.</p></div>
+</div>
+</div></section>
+
+<style>
+.duo{background:var(--soft)}.duo .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px clamp(28px,5vw,64px)}
+#msg{margin:20px 0 16px;padding:22px;background:var(--bg);border-radius:4px 16px 16px 16px;white-space:pre-line;max-width:none}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+.nao{margin:20px 0 0;padding:0;list-style:none}.nao li{padding:13px 0 13px 34px;border-bottom:1px solid var(--line);position:relative}
+.nao li::before,.nao li::after{content:"";position:absolute;left:2px;top:25px;width:18px;height:3px;background:var(--hot);transform:rotate(45deg)}.nao li::after{transform:rotate(-45deg)}
+@media(max-width:760px){.duo .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="duo band" id="mensagem"><div class="in">
+<div><h2>Mensagem para a oficina</h2>
+<p id="msg">Tenho um Jeep Wrangler 2.0 turbo, 2018/19, com P1400 e suspeita de remap. Ele corta a 4.000 giros andando, sem luz no painel.
+
+Vocês conferem o CVN e regravam a central do motor com o arquivo de fábrica pelo chassi, mesmo com esse código? Quanto custa e vocês salvam o mapa atual antes?</p>
+<button class="btn go" id="cp" type="button">Copiar mensagem</button> <span id="ok" role="status"></span></div>
+<div><h2>Não faça</h2>
+<ul class="nao">
+<li>Gravar a central com ESP32, Arduino ou script. Se falhar no meio, você pode perder a central.</li>
+<li>Usar "mapa original" baixado de fórum. A versão pode não bater com a central.</li>
+<li>Confiar em aparelho clonado ou wiTECH pirata.</li>
+<li>Regravar sem salvar antes o que está no carro.</li>
+<li>Achar que apagar o P1400 resolve o corte.</li>
+</ul></div>
+</div></section>
+
+<footer class="band" style="padding-block:32px;font-size:15px;color:var(--mute)"><div class="in">
+<p style="max-width:90ch">Guia feito com o Claude em 29/12/2026, a partir do relato do dono e de fontes públicas. Nada foi medido no carro ainda, e o diagnóstico final é do mecânico. Preço e regras do wiTECH no Brasil não foram confirmados.</p>
+<p style="max-width:90ch;margin-top:12px">Fontes: <a href="https://www.jlwranglerforums.com/forum/threads/wrangler-hurricane-turbo-engine-flash-tune.2186/page-2">significado do P1400</a>, <a href="https://www.jlwranglerforums.com/forum/threads/dealer-wont-reflash-or-do-anything-bc-of-p1400-code-updated-with-codes-for-those-asking.117062/">P1400 que continua após voltar ao original</a>, <a href="https://kb.fcawitech.com/assets/FCA%20US%20LLC%20J2534%20Manual.pdf">manual de regravação da FCA</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='jeep-p1400-v1',N=6;
+let g='';
+for(let k=0;k<=35;k++){const a=(135+k/35*270)*Math.PI/180,b=k%5===0,r=b?140:150,c=Math.cos(a),s=Math.sin(a);
+g+=`<line x1="${200+r*c}" y1="${200+r*s}" x2="${200+164*c}" y2="${200+164*s}" stroke="#1a1717" stroke-width="${b?5:2}"/>`;
+if(b)g+=`<text x="${200+118*c}" y="${200+118*s+12}" font-size="34">${k/5}</text>`}
+const pt=(v,r)=>{const a=(135+v/7*270)*Math.PI/180;return (200+r*Math.cos(a))+' '+(200+r*Math.sin(a))};
+$('tk').innerHTML=`<path d="M${pt(4,157)} A157 157 0 0 1 ${pt(7,157)}" fill="none" stroke="#ffd21f" stroke-width="16"/>`+g;
+
+const D=[
+['nada','Ainda não medi','Falta gravar os dados','Volte ao passo 3 e grave até o corte. Sem isso, qualquer troca de peça é chute.','Você mesmo, com um passageiro ajudando.',''],
+['mapa','Nada cai e corta sempre no mesmo giro','Limite no mapa','Confira o CVN e regrave o arquivo de fábrica pelo chassi. Salve o mapa atual antes.','Oficina com wiTECH ou especialista em remap.','nenhum sinal cai e o corte vem sempre no mesmo giro'],
+['turbo','A pressão do turbo cai','Turbo sem pressão','Procure vazamento nas mangueiras e abraçadeiras. Depois teste a wastegate e a válvula de alívio. Mapa que pede pressão demais também causa isso.','Oficina com experiência em motor turbo.','a pressão do turbo cai antes do corte'],
+['comb','A pressão de combustível cai','Falta combustível em giro alto','Meça a pressão na linha de baixa e na de alta sob carga. Comece pela alimentação e pela bomba.','Oficina de injeção eletrônica.','a pressão de combustível cai antes do corte'],
+['ign','O motor treme ou falha','Vela ou bobina falhando','Veja no scanner qual cilindro falha. Troque a bobina de lugar: se a falha mudar de cilindro, é ela. Se não mudar, veja a vela.','Mecânico com scanner.','o motor treme e falha na hora do corte'],
+['borb','A borboleta fecha com o pé embaixo','A central está se protegendo','Passe um scanner completo em todos os módulos e anote também os códigos pendentes. O motivo da proteção é a causa real.','Oficina com wiTECH ou scanner completo.','a borboleta fecha sozinha com o pé embaixo']
+];
+const base=$('msg').textContent;
+let st={p:[],c:'nada'};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.p))st={p:s.p,c:s.c}}catch(e){}
+const start=d=>{
+if(d&&Array.isArray(d.p))st={p:d.p,c:d.c};
+if(!D.some(x=>x[0]===st.c))st.c='nada';
+$('ops').insertAdjacentHTML('beforeend',D.map(x=>`<label for="c-${x[0]}"><input type="radio" name="c" id="c-${x[0]}" value="${x[0]}">${x[1]}</label>`).join(''));
+for(let i=1;i<=N;i++){$('p'+i).checked=st.p.includes(i);$('p'+i).addEventListener('change',()=>{st.p=[];for(let j=1;j<=N;j++)if($('p'+j).checked)st.p.push(j);draw()})}
+$('c-'+st.c).checked=true;
+$('ops').addEventListener('change',e=>{st.c=e.target.value;draw()});
+$('zera').addEventListener('click',()=>{st.p=[];for(let i=1;i<=N;i++)$('p'+i).checked=false;draw()});
+draw()};
+const draw=()=>{
+const n=st.p.length,x=D.find(y=>y[0]===st.c);
+$('pg').textContent=n===N?'Tudo feito':`${n} de ${N} feitos`;$('br').style.width=n/N*100+'%';
+$('res').innerHTML=`<h3>${x[2]}</h3><p><b>O que fazer</b>${x[3]}</p><p><b>Quem resolve</b>${x[4]}</p>`;
+$('msg').textContent=x[5]?base.replace('sem luz no painel.',`sem luz no painel. Gravei os dados e ${x[5]}.`):base;
+$('ok').textContent='';
+try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+$('cp').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Copiada'}
+catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('ok').textContent='Texto selecionado: copie pelo menu do aparelho'}});
+const h=window.claude?.hot;h?.snapshot?.(()=>st);
+if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script>
+</body>
+</html>
