@@ -26,12 +26,12 @@ COLUNAS = {
     "tempo": r"^(tempo|time|timestamp|zeit|data|date)",
     "giro": r"giro|rpm|engine speed|motordrehzahl",
     "combustivel": r"(combust|fuel|kraftstoff).*(press|druck)|press.*(combust|fuel)|rail",
-    "pressao": r"coletor|intake.*press|manifold|\bmap\b|boost|saugrohr",
-    "pedal": r"pedal|accelerator|gaspedal",
-    "borboleta": r"borboleta|throttle|drossel",
+    "pressao": r"press.*coletor|coletor.*kpa|tubo distribuidor|press.*admiss|intake.*press|manifold|\bmap\b|boost|saugrohr",
+    "pedal": r"pedal|accelerator|throttle position [def]$|gaspedal",
+    "borboleta": r"borboleta|posi[cç][aã]o.*acelerador|throttle|drossel",
     "avanco": r"avan[cç]o|timing|ignition adv|spark|z[uü]nd",
     "velocidade": r"velocidade|vehicle speed|\bspeed\b|geschw",
-    "agua": r"agua|[aá]gua|coolant|k[uü]hl",
+    "agua": r"[aá]gua|arrefecimento|coolant|k[uü]hl",
     "oleo": r"oleo|[oó]leo|\boil\b|[oö]ltemp",
 }
 NOMES = {
@@ -89,7 +89,15 @@ def ler(caminho):
         sep = csv.Sniffer().sniff(bruto.splitlines()[0], delimiters=",;\t").delimiter
     except (csv.Error, IndexError):
         sep = ","
-    df = pd.read_csv(caminho, sep=sep, encoding="utf-8-sig", encoding_errors="replace")
+    # O AndrOBD pula o campo quando um sinal não tem leitura, e aí as colunas da linha andam para o lado.
+    linhas = [x for x in csv.reader(bruto.splitlines(), delimiter=sep) if x]
+    certas = [x for x in linhas[1:] if len(x) == len(linhas[0])]
+    if len(certas) < len(linhas) - 1:
+        fora = len(linhas) - 1 - len(certas)
+        print(f"ATENÇÃO: {fora} linha(s) com colunas faltando foram ignoradas.", file=sys.stderr)
+    if len(certas) < 3:
+        sys.exit("O CSV veio com as colunas desencontradas. Grave de novo marcando só sinais que mostram número.")
+    df = pd.DataFrame(certas, columns=[c.strip() or f"vazia{i}" for i, c in enumerate(linhas[0])])
     mapa = {}
     for sinal, padrao in COLUNAS.items():
         for col in df.columns:

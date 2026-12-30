@@ -2,7 +2,7 @@
 
 Responda em português do Brasil, em linguagem simples. Duas pessoas usam este projeto: o dono do carro, que usa o celular Android, e um colega, que usa Omarchy (Arch Linux) no PC.
 
-Os fatos, o plano e a tabela de diagnóstico estão em @docs/caso.md. A central está em `docs/central.md`, e a instalação no PC, em `docs/omarchy.md`.
+Os fatos, o plano e a tabela de diagnóstico estão em @docs/caso.md. A central está em `docs/central.md`, a gravação pelo celular, em `docs/androbd.md`, e a instalação no PC, em `docs/omarchy.md`.
 
 ## Ao começar
 

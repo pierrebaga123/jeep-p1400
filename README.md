@@ -10,6 +10,7 @@ Projeto para descobrir por que um Jeep 2.0 turbo, 2018/19, corta o giro perto de
 | --- | --- |
 | **Entender tudo em 5 minutos, com imagens** | [apresentacao/](apresentacao/README.md) |
 | Ver os fatos, os suspeitos e o plano | [docs/caso.md](docs/caso.md) |
+| **Gravar os dados pelo celular, passo a passo** | [docs/androbd.md](docs/androbd.md) |
 | Montar o PC com Omarchy | [docs/omarchy.md](docs/omarchy.md) |
 | Ver qual é a central e quem consegue gravá-la | [docs/central.md](docs/central.md) |
 | Mandar uma gravação do carro | [dados/README.md](dados/README.md) |
