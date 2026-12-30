@@ -57,7 +57,7 @@ p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
 @media(max-width:760px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="facts band" style="padding-block:26px"><div class="in"><dl>
-<div><dt>Carro</dt><dd>4 cilindros a gasolina, 2018 ou 2019. Deve ser o Wrangler 2.0 turbo; confirme no documento.</dd></div>
+<div><dt>Carro</dt><dd>Jeep 2.0 turbo, 2018 ou 2019, central Continental 05150861AH. Deve ser o Wrangler; confirme no documento.</dd></div>
 <div><dt>Sintoma</dt><dd>Corta acima de 4.000 rpm, andando</dd></div>
 <div><dt>Painel</dt><dd>Nenhuma luz acesa</dd></div>
 <div><dt>O que o P1400 diz</dt><dd>A calibração não é a de fábrica. Não prova que o corte venha dela.</dd></div>
@@ -85,8 +85,8 @@ p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
 <div class="bar"><i id="br"></i></div>
 <ol id="lista">
 <li><label for="p1"><input type="checkbox" id="p1" data-n="1"><div class="c"><h3>Poupe o motor</h3><div><span>Não passe de 4.000 giros até resolver, fora o teste curto do passo 3.</span><span><b>Pare o carro</b> se a luz da injeção piscar, a temperatura subir ou a luz do óleo acender.</span></div></div></label></li>
-<li><label for="p2"><input type="checkbox" id="p2" data-n="2"><div class="c"><h3>Procure a modificação</h3><div><span>Pergunte ao dono anterior ou a quem fez o remap se existe o arquivo original deste carro.</span><span>Veja se há um módulo de potência ligado aos sensores do motor. Se houver, retire e teste. <b>Se o corte sumir, era ele.</b></span></div></div></label></li>
-<li><label for="p3"><input type="checkbox" id="p3" data-n="3"><div class="c"><h3>Grave os dados até o corte</h3><div><span>Ligue um adaptador ELM327 na tomada OBD e abra o AndrOBD num celular Android.</span><span>Grave giro, pressão no coletor, borboleta, avanço de ignição e pressão de combustível. Só aparece o que a central liberar.</span><span><b>Trecho curto, lugar seguro, passageiro no celular.</b> Exporte em CSV.</span></div></div></label></li>
+<li><label for="p2"><input type="checkbox" id="p2" data-n="2"><div class="c"><h3>Procure a modificação</h3><div><span>Pergunte ao dono anterior ou a quem fez o remap se existe o arquivo original deste carro.</span><span>Veja se há um módulo de potência ligado aos sensores do motor. Se houver, retire e teste. <b>Se o corte sumir, era ele.</b></span><span>Olhe a emenda da tampa da central: cola nova ou riscos indicam que ela já foi aberta.</span></div></div></label></li>
+<li><label for="p3"><input type="checkbox" id="p3" data-n="3"><div class="c"><h3>Grave os dados até o corte</h3><div><span>Ligue um adaptador ELM327 na tomada OBD e abra o AndrOBD num celular Android.</span><span>Grave giro, pressão no coletor, borboleta, pedal, avanço de ignição, pressão de combustível e as temperaturas da água e do óleo. Só aparece o que a central liberar.</span><span><b>Trecho curto, lugar seguro, passageiro no celular.</b> Use o câmbio no modo manual, em 2ª, para a troca de marcha não se confundir com o corte. Exporte em CSV.</span></div></div></label></li>
 <li><label for="p4"><input type="checkbox" id="p4" data-n="4"><div class="c"><h3>Ache o que muda primeiro</h3><div><span>Olhe os segundos antes do corte e escolha a opção igual na <a href="#causa">seção de causas</a>.</span><span>Não compre peça antes disso.</span></div></div></label></li>
 <li><label for="p5"><input type="checkbox" id="p5" data-n="5"><div class="c"><h3>Conserte o que os dados mostraram</h3><div><span><b>Se for o mapa:</b> a oficina confere a calibração (CVN), salva o que está gravado e regrava o arquivo de fábrica pelo chassi. A bateria precisa ficar ligada a uma fonte estabilizada.</span><span><b>Se for peça:</b> conserte primeiro, depois volte ao mapa original.</span></div></div></label></li>
 <li><label for="p6"><input type="checkbox" id="p6" data-n="6"><div class="c"><h3>Teste de novo e compare</h3><div><span>Repita a gravação do passo 3 no mesmo trecho.</span><span><b>Resolveu se passar liso dos 4.000 giros</b>, mesmo que o P1400 continue na memória.</span></div></div></label></li>
@@ -130,7 +130,8 @@ p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
 <p>Pergunte se a ferramenta atende a central deste carro. O <a href="https://bflash.eu/news/bflash-update-v2402a">bFlash</a> lista o Wrangler 2.0T, e o <a href="https://magicmotorsport.us/flex-obd-solution-for-continental-gpecx/">Flex</a> lista a central GPEC4.</p></div>
 <div><h3>Para ler em casa</h3>
 <p><b><a href="https://github.com/fr3ts0n/AndrOBD">AndrOBD</a> com adaptador ELM327.</b> O aplicativo é gratuito e aberto, para Android. Evite os adaptadores mais baratos, que costumam perder dados.</p>
-<p>O <a href="https://github.com/meatpiHQ/wican-fw">WiCAN</a> é um adaptador pronto com ESP32 e programa aberto. Os dois servem para ler, não para gravar o mapa.</p></div>
+<p>O <a href="https://github.com/meatpiHQ/wican-fw">WiCAN</a> é um adaptador pronto com ESP32 e programa aberto. Os dois servem para ler, não para gravar o mapa.</p>
+<p>No PC com Linux, use os scripts do <a href="https://github.com/pierrebaga123/jeep-p1400">projeto no GitHub</a>: eles gravam os dados e apontam o que mudou primeiro.</p></div>
 </div>
 </div></section>
 
@@ -144,7 +145,7 @@ p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
 </style>
 <section class="duo band" id="mensagem"><div class="in">
 <div><h2>Mensagem para a oficina</h2>
-<p id="msg">Tenho um Jeep Wrangler 2.0 turbo, 2018/19, com P1400 e suspeita de remap. Ele corta a 4.000 giros andando, sem luz no painel.
+<p id="msg">Tenho um Jeep Wrangler 2.0 turbo, 2018/19, com P1400 e suspeita de remap. Ele corta a 4.000 giros andando, sem luz no painel. A central é a Continental 05150861AH.
 
 Vocês conferem o CVN e regravam a central do motor com o arquivo de fábrica pelo chassi, mesmo com esse código? Quanto custa e vocês salvam o mapa atual antes?</p>
 <button class="btn go" id="cp" type="button">Copiar mensagem</button> <span id="ok" role="status"></span></div>
@@ -175,7 +176,7 @@ $('tk').innerHTML=`<path d="M${pt(4,157)} A157 157 0 0 1 ${pt(7,157)}" fill="non
 
 const D=[
 ['nada','Ainda não medi','Falta gravar os dados','Volte ao passo 3 e grave até o corte. Sem isso, qualquer troca de peça é chute.','Você mesmo, com um passageiro ajudando.',''],
-['mapa','Nada cai e corta sempre no mesmo giro','Limite no mapa','Confira o CVN e regrave o arquivo de fábrica pelo chassi. Salve o mapa atual antes.','Oficina com wiTECH ou especialista em remap.','nenhum sinal cai e o corte vem sempre no mesmo giro'],
+['mapa','Nada cai e corta sempre no mesmo giro','Limite no mapa ou por temperatura','Veja primeiro as temperaturas da água e do óleo, porque a central também limita o giro por elas. Se estiverem normais, confira o CVN e regrave o arquivo de fábrica pelo chassi, salvando antes o mapa atual.','Oficina com wiTECH ou especialista em remap.','nenhum sinal cai e o corte vem sempre no mesmo giro'],
 ['turbo','A pressão do turbo cai','Turbo sem pressão','Procure vazamento nas mangueiras e abraçadeiras. Depois teste a wastegate e a válvula de alívio. Mapa que pede pressão demais também causa isso.','Oficina com experiência em motor turbo.','a pressão do turbo cai antes do corte'],
 ['comb','A pressão de combustível cai','Falta combustível em giro alto','Meça a pressão na linha de baixa e na de alta sob carga. Comece pela alimentação e pela bomba.','Oficina de injeção eletrônica.','a pressão de combustível cai antes do corte'],
 ['ign','O motor treme ou falha','Vela ou bobina falhando','Veja no scanner qual cilindro falha. Troque a bobina de lugar: se a falha mudar de cilindro, é ela. Se não mudar, veja a vela.','Mecânico com scanner.','o motor treme e falha na hora do corte'],

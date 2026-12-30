@@ -1,39 +1,45 @@
 # Jeep cortando a 4.000 giros (P1400)
 
-Guia em português para diagnosticar um Jeep 4 cilindros a gasolina, 2018/19, que corta o giro acima de 4.000 rpm com o código P1400 e sem luz no painel.
+Projeto para descobrir por que um Jeep 2.0 turbo, 2018/19, corta o giro perto de 4.000 rpm com o código P1400 e sem luz no painel.
 
-**Suspeita principal:** mapa modificado na central do motor. O P1400 indica calibração que não é a de fábrica, mas não prova que o corte venha dela.
+**Situação em 29/12/2026:** passo 3 de 6. A central foi identificada, e falta gravar os dados do carro até o corte.
 
-## O que tem aqui
+## Comece por aqui
 
-| Arquivo | Para que serve |
+| Você quer | Vá para |
 | --- | --- |
-| `index.html` | Página interativa: passos para marcar, causa provável e mensagem para a oficina. Baixe e abra no navegador. |
-| `CLAUDE.md` | Contexto completo do caso, para continuar no Claude Code. |
+| Entender o caso e o que já se sabe | [docs/caso.md](docs/caso.md) |
+| Montar o PC com Omarchy | [docs/omarchy.md](docs/omarchy.md) |
+| Ver qual é a central e quem consegue gravá-la | [docs/central.md](docs/central.md) |
+| Mandar uma gravação do carro | [dados/README.md](dados/README.md) |
+| Conversar e ver o que falta | [Issues](https://github.com/pierrebaga123/jeep-p1400/issues) |
 
-## Passo a passo
+## Rodar no PC
 
-1. Não passe de 4.000 giros até resolver, fora o teste curto do passo 3.
-2. Procure o arquivo original do mapa e veja se há módulo de potência instalado.
-3. Grave os dados até o corte com [AndrOBD](https://github.com/fr3ts0n/AndrOBD) e um adaptador ELM327. Faça em local seguro, com um passageiro no celular.
-4. Veja qual sinal muda primeiro.
-5. Se for o mapa, regrave o arquivo de fábrica pelo chassi numa oficina com wiTECH 2.0. Se for peça, conserte a peça.
-6. Repita a gravação e compare.
+```bash
+git clone https://github.com/pierrebaga123/jeep-p1400
+cd jeep-p1400
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+claude
+```
 
-## Como ler o corte
+O Claude Code lê o `CLAUDE.md` sozinho. Um bom primeiro pedido: *"Leia o caso, veja as issues abertas e me diga o que eu faço agora"*.
 
-| O que acontece | Pista principal |
+## Scripts
+
+| Comando | O que faz |
 | --- | --- |
-| Nada cai e corta sempre no mesmo giro | Limite no mapa |
-| Pressão do turbo cai | Mangueiras, wastegate ou válvula de alívio |
-| Pressão de combustível cai | Bomba ou alimentação |
-| Motor treme ou falha | Velas ou bobinas |
-| Borboleta fecha com o pé embaixo | Central se protegendo; fazer scanner completo |
+| `python scripts/gravar.py --info` | Lê códigos, número da calibração e CVN |
+| `python scripts/gravar.py` | Grava os dados do carro em CSV |
+| `python scripts/analisar.py dados/ARQUIVO.csv` | Acha os cortes, desenha os gráficos e mostra o que mudou primeiro |
 
-## Avisos
+Os dois só leem. Nada aqui grava na central. O analisador foi testado com dados simulados, e o gravador, com um adaptador simulado. **Nenhum foi testado neste carro ainda.**
 
-- Não há arquivo de mapa neste repositório. Não grave a central com ESP32, Arduino ou "mapa original" baixado da internet.
-- O modelo (Wrangler 2.0 turbo) foi deduzido pela descrição e precisa ser confirmado.
-- Nada foi medido no carro ainda. O diagnóstico final é do mecânico.
+## Como a gente conversa
 
-Feito com o Claude, a partir do relato do dono e de fontes públicas.
+- Cada passo pendente é uma **issue**. Comente nela o que fez, o que viu e as fotos.
+- Terminou? Feche a issue com uma linha de resultado.
+- Este repositório é **público**: não poste chassi, placa, número de série da central, endereço nem telefone.
+
+Para quem só quer o guia, sem programar: baixe o `index.html` e abra no navegador.
